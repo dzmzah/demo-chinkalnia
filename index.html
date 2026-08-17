@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chinkalnia Katowice — restauracja gruzińska, Mariacka 18a</title>
+<meta name="description" content="Chinkalnia — restauracja gruzińska w Katowicach, ul. Mariacka 18a. Chinkali, chaczapuri, charczo, gruzińskie wina. 4,5 z 3014 opinii. Rezerwacja: 32 201 30 30.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noc:#140D0C;
+  --noc-2:#1E1412;
+  --karta:#26191605;
+  --wino:#8E1F2B;
+  --wino-jasne:#C4485A;
+  --zloto:#D9A441;
+  --piasek:#F3E9DC;
+  --szary:#B3A49A;
+  --linia:rgba(243,233,220,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--noc);color:var(--piasek);font-family:Manrope,system-ui,sans-serif;font-weight:300;line-height:1.55;overflow-x:hidden;padding-bottom:58px}
+img{display:block;max-width:100%}
+a{color:inherit}
+.serif{font-family:'Playfair Display',Georgia,serif}
+
+/* ornament pasek */
+.ornament{height:14px;background:
+  repeating-linear-gradient(90deg,var(--wino) 0 10px,transparent 10px 20px),
+  repeating-linear-gradient(90deg,var(--zloto) 5px 8px,transparent 8px 22px);
+  opacity:.85}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end}
+.hero__bg{position:absolute;inset:0;overflow:hidden}
+.hero__bg img{width:100%;height:100%;object-fit:cover;object-position:center 45%}
+.hero__bg::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(20,13,12,.62) 0%,rgba(20,13,12,.25) 38%,rgba(20,13,12,.93) 100%)}
+.hero__top{position:absolute;top:0;left:0;right:0;z-index:3;padding:18px 20px;display:flex;justify-content:space-between;gap:10px}
+.znak{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;letter-spacing:.04em;
+  background:rgba(20,13,12,.55);backdrop-filter:blur(8px);border:1px solid rgba(217,164,65,.4);
+  color:var(--zloto);padding:7px 13px;border-radius:99px}
+.znak b{color:var(--piasek);font-weight:600}
+.hero__in{position:relative;z-index:2;padding:0 20px 82px}
+.hero h1{font-size:clamp(46px,13.5vw,96px);font-weight:600;line-height:.95;letter-spacing:.005em}
+.nadtytul{font-size:12px;letter-spacing:.4em;text-transform:uppercase;color:var(--zloto);margin-bottom:14px}
+.hero__pod{font-size:17px;margin-top:16px;max-width:24em;color:rgba(243,233,220,.9)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:15px 24px;border-radius:6px;
+  font-size:15px;font-weight:500;text-decoration:none;border:1px solid transparent;transition:.18s}
+.btn--wino{background:var(--wino);color:#fff}
+.btn--wino:hover{background:var(--wino-jasne)}
+.btn--obrys{border-color:rgba(243,233,220,.45);color:var(--piasek)}
+.btn--zloto{background:var(--zloto);color:#20140F;font-weight:600}
+
+section{padding:64px 20px}
+.nag{font-size:11.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--zloto);margin-bottom:12px}
+h2{font-family:'Playfair Display',serif;font-weight:600;font-size:clamp(32px,8.5vw,52px);line-height:1.04}
+.lead{font-size:17px;color:var(--szary);margin-top:14px;max-width:34em}
+
+/* MENU */
+.menu{background:var(--noc-2)}
+.grupa{margin-top:36px}
+.grupa h3{font-family:'Playfair Display',serif;font-size:25px;font-weight:600;color:var(--zloto);
+  padding-bottom:10px;border-bottom:1px solid var(--linia)}
+.danie{display:grid;grid-template-columns:1fr auto;gap:14px;padding:15px 0;border-bottom:1px solid var(--linia);align-items:baseline}
+.danie b{font-weight:500;font-size:16.5px}
+.danie small{display:block;color:var(--szary);font-size:14px;font-weight:300;margin-top:3px;line-height:1.45}
+.ceny{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ceny span{display:block;font-size:16px;font-weight:500}
+.ceny em{display:block;font-style:normal;font-size:12px;color:var(--szary);margin-top:2px}
+.nowosc{display:inline-block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  background:var(--wino);color:#fff;padding:2px 7px;border-radius:3px;margin-left:8px;vertical-align:2px}
+
+/* GALERIA */
+.galeria{padding:0}
+.siatka{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.siatka figure{margin:0;aspect-ratio:1/1;overflow:hidden;background:var(--noc-2)}
+.siatka figure img{width:100%;height:100%;object-fit:cover}
+.siatka .szeroka{grid-column:1/-1;aspect-ratio:16/10}
+
+/* WINA */
+.wina{background:linear-gradient(180deg,var(--noc) 0%,#241012 100%)}
+.lista-win{display:grid;gap:0;margin-top:30px}
+.wino-poz{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--linia);font-size:16px}
+.wino-poz span:last-child{color:var(--zloto);font-weight:500;white-space:nowrap}
+.wina .lead b{color:var(--piasek);font-weight:500}
+
+/* OPINIE */
+.opinie blockquote{border-left:2px solid var(--zloto);padding-left:18px;font-size:18px;line-height:1.5;margin-top:24px}
+.opinie blockquote footer{margin-top:9px;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--szary)}
+
+/* LOKALE */
+.lokale{background:var(--noc-2)}
+.karty{display:grid;gap:12px;margin-top:30px}
+.karta{border:1px solid var(--linia);border-radius:10px;padding:20px;background:rgba(243,233,220,.03)}
+.karta.tu{border-color:rgba(217,164,65,.55);background:rgba(217,164,65,.07)}
+.karta h4{font-family:'Playfair Display',serif;font-size:21px;font-weight:600}
+.karta p{font-size:15px;color:var(--szary);margin-top:5px}
+.karta .tel{display:inline-block;margin-top:10px;color:var(--zloto);text-decoration:none;font-size:15px;border-bottom:1px solid rgba(217,164,65,.45)}
+.tag-tu{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#20140F;background:var(--zloto);padding:3px 9px;border-radius:3px}
+
+/* KONTAKT */
+.godziny{display:grid;gap:6px;margin-top:24px;max-width:420px}
+.godziny div{display:flex;justify-content:space-between;gap:20px;padding:9px 0;border-bottom:1px solid var(--linia);font-size:16px}
+.godziny b{font-weight:500}
+.mapa{margin-top:26px;border:1px solid var(--linia);border-radius:10px;overflow:hidden;line-height:0}
+.mapa iframe{width:100%;height:280px;border:0;filter:grayscale(.4) contrast(1.05) brightness(.92)}
+
+/* PASEK */
+.pasek{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:1fr 1fr;
+  background:rgba(20,13,12,.97);backdrop-filter:blur(10px);border-top:1px solid var(--linia);
+  padding-bottom:env(safe-area-inset-bottom)}
+.pasek a{padding:16px 8px;text-align:center;text-decoration:none;font-size:15px;color:var(--piasek)}
+.pasek a+a{background:var(--wino);color:#fff;font-weight:600}
+
+footer.zovu{padding:30px 20px 36px;text-align:center;font-size:13px;color:var(--szary);border-top:1px solid var(--linia)}
+footer.zovu a{color:var(--zloto);text-decoration:none}
+
+@media (min-width:860px){
+  section{padding:100px 56px}
+  .hero__in{padding:0 56px 64px}
+  .hero__top{padding:26px 56px}
+  .siatka{grid-template-columns:repeat(4,1fr)}
+  .siatka .szeroka{grid-column:span 2;aspect-ratio:2/1}
+  .karty{grid-template-columns:repeat(3,1fr)}
+  .menu-kolumny{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+  .pasek{display:none}
+  body{padding-bottom:0}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero__bg"><img src="foto/fasada-noc.jpg" alt="Chinkalnia — restauracja gruzińska przy Mariackiej 18a w Katowicach wieczorem"></div>
+  <div class="hero__top">
+    <span class="znak">★ <b>4,5</b> · 3014 opinii</span>
+    <span class="znak">Mariacka 18a</span>
+  </div>
+  <div class="hero__in">
+    <p class="nadtytul">Restauracja gruzińska</p>
+    <h1 class="serif">Chinkalnia</h1>
+    <p class="hero__pod">Chinkali lepione na miejscu, charczo, chaczapuri i wino z Kachetii. Katowice, ulica Mariacka.</p>
+    <div class="cta">
+      <a class="btn btn--wino" href="tel:+48322013030">Rezerwuj stolik</a>
+      <a class="btn btn--obrys" href="#menu">Zobacz menu</a>
+    </div>
+  </div>
+</header>
+<div class="ornament"></div>
+
+<section class="menu" id="menu">
+  <p class="nag">Nasze specjały</p>
+  <h2 class="serif">Chinkali</h2>
+  <p class="lead">Gruzińskie pierożki z rosołem w środku. Zasada jest jedna: bierzemy do ręki, nadgryzamy, wypijamy rosół — dopiero potem resztę. Widelec zostawiamy w spokoju.</p>
+
+  <div class="menu-kolumny">
+    <div>
+      <div class="grupa">
+        <h3>Chinkali</h3>
+        <div class="danie">
+          <div><b>Chinkali</b><small>Pikantne pierożki z rosołem i mięsem wieprzowo-wołowym</small></div>
+          <div class="ceny"><span>24 zł</span><em>3 szt · 250 g</em><span style="margin-top:6px">45 zł</span><em>6 szt · 500 g</em></div>
+        </div>
+        <div class="danie">
+          <div><b>Chinkali z ziołami</b><small>Z rosołem, mięsem wieprzowo-wołowym i świeżą kolendrą</small></div>
+          <div class="ceny"><span>24 zł</span><em>3 szt</em><span style="margin-top:6px">45 zł</span><em>6 szt</em></div>
+        </div>
+        <div class="danie">
+          <div><b>Chinkali z serem</b><small>Z mieszanką serów</small></div>
+          <div class="ceny"><span>22 zł</span><em>3 szt</em><span style="margin-top:6px">42 zł</span><em>6 szt</em></div>
+        </div>
+        <div class="danie">
+          <div><b>Chinkali z borowikami i serem</b><span class="nowosc">nowość</span><small>Z borowikami, cebulą i serem</small></div>
+          <div class="ceny"><span>27 zł</span><em>3 szt</em><span style="margin-top:6px">51 zł</span><em>6 szt</em></div>
+        </div>
+        <div class="danie">
+          <div><b>Chinkali z baraniną</b><span class="nowosc">nowość</span><small>Farsz z baraniny w esencjonalnym bulionie</small></div>
+          <div class="ceny"><span>27 zł</span><em>3 szt</em><span style="margin-top:6px">51 zł</span><em>6 szt</em></div>
+        </div>
+      </div>
+
+      <div class="grupa">
+        <h3>Zupy</h3>
+        <div class="danie">
+          <div><b>Charczo</b><small>Pikantna zupa z mięsem wołowym, ryżem i świeżymi ziołami · 360 ml</small></div>
+          <div class="ceny"><span>28 zł</span></div>
+        </div>
+        <div class="danie">
+          <div><b>Bozbasz</b><small>Gruzińska zupa z drobiowymi pulpetami · 360 ml</small></div>
+          <div class="ceny"><span>28 zł</span></div>
+        </div>
+        <div class="danie">
+          <div><b>Chikirtma</b><small>Rosół z kurczakiem, świeżymi ziołami, zaciągany jajkiem · 360 ml</small></div>
+          <div class="ceny"><span>24 zł</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="grupa">
+        <h3>Desery</h3>
+        <div class="danie">
+          <div><b>Baklava</b><small>Miodowo-orzechowy deser z ciasta francuskiego · 150 g</small></div>
+          <div class="ceny"><span>21 zł</span></div>
+        </div>
+        <div class="danie">
+          <div><b>Pienovani</b><small>Ciasto francuskie nadziewane słodkim farszem: biały ser z rodzynkami albo jabłka z cynamonem · 170 g</small></div>
+          <div class="ceny"><span>20 zł</span></div>
+        </div>
+        <div class="danie">
+          <div><b>Napoleon</b><span class="nowosc">nowość</span><small>Ciasto francuskie z kremem napoleońskim · 120 g</small></div>
+          <div class="ceny"><span>22 zł</span></div>
+        </div>
+      </div>
+
+      <div class="grupa">
+        <h3>Napoje</h3>
+        <div class="danie">
+          <div><b>Lemoniada gruzińska</b><small>Estragon Tarchun, winogrono, gruszka, cytryna · 0,5 l</small></div>
+          <div class="ceny"><span>18 zł</span></div>
+        </div>
+        <div class="danie">
+          <div><b>Lemoniada domowa</b><small>0,5 l / 1 l</small></div>
+          <div class="ceny"><span>15 / 29 zł</span></div>
+        </div>
+        <div class="danie">
+          <div><b>Kawa</b><small>Espresso 12 zł · doppio 14 zł · cappuccino 15 zł · latte 17 zł</small></div>
+          <div class="ceny"><span>od 12 zł</span></div>
+        </div>
+        <div class="danie">
+          <div><b>Kawa z brandy</b><small>110 ml</small></div>
+          <div class="ceny"><span>18 zł</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="galeria">
+  <div class="siatka">
+    <figure class="szeroka"><img src="foto/chinkali.jpg" alt="Chinkali na talerzu — gruzińskie pierożki" loading="lazy"></figure>
+    <figure><img src="foto/chaczapuri.jpg" alt="Chaczapuri adżarskie z jajkiem" loading="lazy"></figure>
+    <figure><img src="foto/charczo.jpg" alt="Zupa charczo z kolendrą" loading="lazy"></figure>
+    <figure><img src="foto/szaszlyk.jpg" alt="Szaszłyk z sosem i cebulą" loading="lazy"></figure>
+    <figure><img src="foto/wino.jpg" alt="Kieliszek gruzińskiego wina Saperavi" loading="lazy"></figure>
+    <figure class="szeroka"><img src="foto/wnetrze.jpg" alt="Wnętrze restauracji Chinkalnia w Katowicach" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="wina">
+  <p class="nag">Karta win</p>
+  <h2 class="serif">Wina z Gruzji</h2>
+  <p class="lead">Butelka 750 ml. Do chinkali polecamy <b>Saperavi</b>, do chaczapuri — <b>Tsinandali</b>.</p>
+  <div class="lista-win">
+    <div class="wino-poz"><span>Kindzmarauli · czerwone półsłodkie</span><span>125 zł</span></div>
+    <div class="wino-poz"><span>Mukuzani · czerwone wytrawne</span><span>115 zł</span></div>
+    <div class="wino-poz"><span>Pirosmani · czerwone półwytrawne</span><span>105 zł</span></div>
+    <div class="wino-poz"><span>Saperavi · czerwone wytrawne</span><span>95 zł</span></div>
+    <div class="wino-poz"><span>Kakheti · białe wytrawne</span><span>115 zł</span></div>
+    <div class="wino-poz"><span>Tsinandali · białe wytrawne</span><span>105 zł</span></div>
+    <div class="wino-poz"><span>Alazani Valley · białe półsłodkie</span><span>95 zł</span></div>
+    <div class="wino-poz"><span>Wino stołowe · 200 ml / 500 ml</span><span>20 / 47 zł</span></div>
+    <div class="wino-poz"><span>Sangria · 1 l</span><span>53 zł</span></div>
+  </div>
+  <p class="lead" style="margin-top:26px">Mamy też gruzińską czaczę (Rkatsiteli, Mtsvane, Saperavi, Barrique, Grape) — od 12 zł za 40 ml.</p>
+</section>
+
+<section class="opinie">
+  <p class="nag">Opinie w Google</p>
+  <h2 class="serif">4,5 z 3014 ocen</h2>
+  <blockquote>
+    Bardzo polecam! Jedzenie pyszne, gruziński rosół super. Wszystkie zamówione dania były smaczne i każdy znalazł coś dla siebie.
+    <footer>Agnieszka K.</footer>
+  </blockquote>
+  <blockquote>
+    Dobra opcja na gruzińskie jedzonko. Chinkali bardzo dobre, można polecić z czystym sumieniem. Szaszłyki z ziemniaczkami też.
+    <footer>Łukasz N. · lokalny przewodnik</footer>
+  </blockquote>
+</section>
+
+<section class="lokale">
+  <p class="nag">Nasze restauracje</p>
+  <h2 class="serif">Katowice i Wrocław</h2>
+  <p class="lead">Pięć lokali, jedna kuchnia. Chinkali lepimy ręcznie w każdym z nich.</p>
+  <div class="karty">
+    <div class="karta tu">
+      <span class="tag-tu">jesteś tutaj</span>
+      <h4>Katowice</h4>
+      <p>ul. Mariacka 18a</p>
+      <a class="tel" href="tel:+48322013030">32 201 30 30</a>
+    </div>
+    <div class="karta">
+      <h4>Wrocław — Rynek</h4>
+      <p>Rynek Sukiennice 3/4</p>
+      <a class="tel" href="tel:+48713307568">71 330 75 68</a>
+    </div>
+    <div class="karta">
+      <h4>Wrocław — pl. Wolności</h4>
+      <p>pl. Wolności 9</p>
+      <a class="tel" href="tel:+48886533800">886 533 800</a>
+    </div>
+    <div class="karta">
+      <h4>Wrocław — Wyścigowa</h4>
+      <p>ul. Wyścigowa 2</p>
+      <a class="tel" href="tel:+48713335541">71 333 55 41</a>
+    </div>
+    <div class="karta">
+      <h4>Wrocław — Wielkopolska</h4>
+      <p>ul. Wielkopolska 72</p>
+      <a class="tel" href="tel:+48713667761">71 366 77 61</a>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt">
+  <p class="nag">Godziny i dojazd</p>
+  <h2 class="serif">Zapraszamy</h2>
+  <div class="godziny">
+    <div><span>poniedziałek — środa</span><b>12:00 — 22:00</b></div>
+    <div><span>czwartek — sobota</span><b>12:00 — 23:00</b></div>
+    <div><span>niedziela</span><b>12:00 — 22:00</b></div>
+  </div>
+  <div class="cta" style="margin-top:26px">
+    <a class="btn btn--zloto" href="tel:+48322013030">32 201 30 30</a>
+    <a class="btn btn--obrys" href="https://www.facebook.com/chinkalniakatowice/" target="_blank" rel="noopener">Facebook</a>
+  </div>
+  <div class="mapa">
+    <iframe title="Mapa — Chinkalnia, Mariacka 18a, Katowice" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://www.google.com/maps?q=Chinkalnia%20Mariacka%2018a%20Katowice&hl=pl&output=embed"></iframe>
+  </div>
+</section>
+
+<nav class="pasek">
+  <a href="#menu">Menu</a>
+  <a href="tel:+48322013030">Rezerwuj stolik</a>
+</nav>
+
+<footer class="zovu">
+  <p><b>To demo strony dla Chinkalni.</b><br>
+  Zbudowane na Waszym menu, Waszych zdjęciach i opiniach z Google — bez pytania Was o materiały.</p>
+  <p style="margin-top:10px">Zrobiło <a href="https://zovu.pl" target="_blank" rel="noopener">ZOVU</a> · Katowice</p>
+</footer>
+
+</body>
+</html>
